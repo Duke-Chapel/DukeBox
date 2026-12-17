@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>DukeBox · Duke University Chapel</title>
+<link rel="stylesheet" href="css/dukebox.css">
+</head>
+<body>
+<div id="stage">
+  <!-- Cabinet modelled on the Wurlitzer 3700 "Americana" (1972–73), in wood with gold trim and Duke-blue
+       ribbed panels: black selector plate, glass title deck, script nameplate, wood band and black base.
+       The mechanism window shows the record changer at work. -->
+  <div class="cabinet">
+
+    <!-- ===== upper turquoise panel with the selector plate ===== -->
+    <section class="panel upper">
+      <div class="plate">
+        <div class="rod" id="rod" aria-hidden="true"></div>
+        <div class="buttons">
+          <div class="btnrow" id="letterKeys"></div>
+          <button class="key reset" id="resetKey">Reset</button>
+          <div class="btnrow" id="numberKeys"></div>
+          <!-- coin slot: every pick drops a coin in here -->
+          <div class="coinslot" id="coinSlot" aria-hidden="true"><div class="slot"></div><span>10¢</span></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== slanted glass title deck ===== -->
+    <section class="deck">
+      <div class="deck-glass" id="rackWindow">
+        <div class="half left" id="deckLeft"></div>
+        <div class="nowcol" id="now">
+          <div class="pl-msg" id="dispMsg">Press a letter, then a number</div>
+          <!-- how to play, always on show -->
+          <ol class="pl-howto" aria-label="How to play">
+            <li><b>1</b><span>Tap a title, or press its <em>letter</em> then <em>number</em></span></li>
+            <li><b>2</b><span>It joins the line below. Free play!</span></li>
+            <li><b>3</b><span>More music: tap the buttons at the bottom or swipe the titles</span></li>
+          </ol>
+          <div class="pl-queue">
+            <div class="pl-qhead" id="qHead">Up next</div>
+            <ol class="pl-qlist" id="upnext"></ol>
+          </div>
+          <div class="pl-pages" id="pageTabs"></div>
+        </div>
+        <div class="half right" id="deckRight"></div>
+        <div class="glass-sheen" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ===== lower panel: nameplate, record playing now, record changer window ===== -->
+    <section class="panel lower">
+      <div class="nameplate" id="logo" title="Hold for staff panel"><span class="script">DukeBox</span></div>
+      <!-- record playing now -->
+      <div class="np">
+        <div class="np-code" id="nowCode">♪</div>
+        <div class="np-body">
+          <div class="np-top"><span class="np-tag" id="nowTag">Ready</span><span class="np-time" id="nowTime"></span></div>
+          <div class="np-piece" id="nowPiece">Choose a selection</div>
+          <div class="np-composer" id="nowComposer"></div>
+          <div class="np-line" id="nowOrganist"></div>
+          <div class="np-line" id="nowOccasion"></div>
+          <div class="np-progress"><i id="progress"></i></div>
+        </div>
+      </div>
+      <div class="mech" aria-hidden="true">
+        <div class="mech-in">
+          <!-- one 3D scene, one scale: the record ring ("donut"), the turntable, the tone arm and the
+               record being carried between them are all the same size and seen from the same angle -->
+          <div class="floor" id="floor">
+            <div class="donut-rim"></div>
+            <div class="carousel" id="carousel"><div class="donut-hub"></div></div>
+            <div class="plinth"></div>
+            <div class="platter"><div class="mat"><div class="ttrec" id="ttRec"><i></i></div></div></div>
+            <div class="tonearm" id="tonearm"><i></i></div>
+            <div class="rec carrier" id="carrier"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="woodband" aria-hidden="true"></div>
+    <div class="base" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- Staff panel: hold the DukeBox nameplate -->
+<div class="admin" id="admin" hidden>
+  <div class="admin-card">
+    <h2>DukeBox staff panel</h2>
+    <label>Music volume <input type="range" id="admVol" min="0" max="1" step="0.05"></label>
+    <label>Effects volume <input type="range" id="admSfx" min="0" max="1" step="0.05"></label>
+    <div class="admin-btns">
+      <button id="admSkip">Skip current song</button>
+      <button id="admClear">Stop &amp; clear line</button>
+      <button id="admFull">Full screen</button>
+      <button id="admReload">Reload</button>
+      <button id="admClose" class="primary">Close</button>
+    </div>
+    <p class="admin-note" id="admStats"></p>
+  </div>
+</div>
+
+<script src="js/vendor/megajs.js"></script>
+<script src="config.js"></script>
+<script src="data/tracks.js"></script>
+<script src="js/dukebox.js"></script>
+</body>
+</html>
